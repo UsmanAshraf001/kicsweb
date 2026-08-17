@@ -1,0 +1,17 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Serve existing files/directories as-is
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Do not rewrite real static assets.
+  RewriteCond %{REQUEST_URI} !^/(assets|logos|images|fonts|favicon\.ico|robots\.txt|sitemap\.xml|.*\.(js|css|png|jpg|jpeg|gif|svg|webp|ico|woff|woff2|ttf|eot|map)) [NC]
+
+  # Exclude API/admin/backend paths before handing SPA routes to the frontend.
+  RewriteCond %{REQUEST_URI} !^/(admin|api|storage|uploads|_.*) [NC]
+
+  # Send everything else to the SPA entry point
+  RewriteRule . /index.html [L]
+</IfModule>
